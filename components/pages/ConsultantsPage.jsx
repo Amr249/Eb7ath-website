@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/site/SiteHeader.jsx";
 import { responsiveImage } from "@/lib/responsiveImage";
 import { SiteFooter } from "@/components/site/SiteFooter.jsx";
 import { useLanguage } from "@/lib/useLanguage";
+import { useFitNames } from "@/lib/useFitNames";
 import { consultantsDict } from "@/lib/i18n/consultants";
 import { RESEARCH_TEAM_FORM_URL } from "@/lib/externalLinks";
 import { Reveal, RevealGroup, RevealItem, scaleIn, motion } from "@/lib/motion";
@@ -16,6 +17,7 @@ export function ConsultantsPage({ expertsByLocale }) {
   const { lang, dir, langClass, langLabel, toggleLang } = useLanguage();
   const t = consultantsDict(lang);
   const experts = expertsByLocale?.[lang] ?? [];
+  const gridRef = useFitNames(".bc-card__name", expertsByLocale?.[lang]);
 
   return (
     <main
@@ -48,6 +50,7 @@ export function ConsultantsPage({ expertsByLocale }) {
             <p style={{ fontSize: "var(--text-large)", color: "var(--text-muted)" }}>{t.list.lead}</p>
           </Reveal>
 
+          <div ref={gridRef}>
           <RevealGroup className="bc-grid">
             {experts.map((expert, i) => (
               <RevealItem key={expert.slug ?? i} variants={scaleIn}>
@@ -64,7 +67,7 @@ export function ConsultantsPage({ expertsByLocale }) {
                     transition={{ duration: 0.6, delay: (i % 4) * 0.08, ease: [0.4, 0, 0.2, 1] }}
                   />
                   <div className="bc-card__body">
-                    <h3 style={{ fontSize: "var(--text-h5)", margin: "0 0 0.5rem" }}>{expert.title}</h3>
+                    <h3 className="bc-card__name">{expert.title}</h3>
                     <p style={{ color: "var(--text-body)", margin: expert.affiliation ? "0 0 0.5rem" : 0 }}>
                       {expert.body}
                     </p>
@@ -99,6 +102,7 @@ export function ConsultantsPage({ expertsByLocale }) {
               </RevealItem>
             ))}
           </RevealGroup>
+          </div>
 
           {experts.length === 0 && (
             <p style={{ textAlign: "center", color: "var(--text-muted)", padding: "var(--gap-lg) 0" }}>

@@ -1661,6 +1661,7 @@ img.bl-cta__bg-fixed { max-width: none; object-fit: cover; }
 }
 .bl-mentor-card__name { font-size: var(--text-h5); margin-bottom: 0.5rem; }
 .bl-mentor-card__cta { margin-top: 1rem; }
+.bc-card__name { font-size: var(--text-h5); margin: 0 0 0.5rem; }
 /* Home shows 3 articles in a row of 3; the 4th only completes the 2-column grid */
 @media (min-width: 992px) {
   .bl-blog-grid > :nth-child(4) { display: none; }
@@ -1695,8 +1696,11 @@ img.bl-cta__bg-fixed { max-width: none; object-fit: cover; }
   .bb-grid--posts .bb-card__body .bh-btn { width: 100%; min-height: 2.5rem; }
 
   /* Consultants: name on one line, profile link as a real button */
+  .bc-grid .bc-card h3.bc-card__name,
   .bl-mentors-grid h5.bl-mentor-card__name { font-size: var(--fit-name, 0.8125rem) !important; white-space: nowrap; text-wrap: nowrap; letter-spacing: 0; }
+  .bc-grid .bc-card__body,
   .bl-mentors-grid .bl-mentor-card__body { padding: 0.75rem 0.4375rem; }
+  .bc-grid .bc-card__cta .bh-btn,
   .bl-mentors-grid .bl-mentor-card__cta .bh-btn {
     width: 100%;
     min-height: 2.5rem;

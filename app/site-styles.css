@@ -1714,26 +1714,26 @@ img.bl-cta__bg-fixed { max-width: none; object-fit: cover; }
   }
 }
 
-/* Reveal: lib/motion.jsx sets [data-in] when a block enters the screen.
-   The hidden state needs JavaScript, so without it everything is visible. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-rv]:not([data-in]),
-  [data-rv-group]:not([data-in]) > [data-rv-item] { opacity: 0; }
-  [data-rv][data-in],
-  [data-rv-group][data-in] > [data-rv-item] { animation: rv-up 0.55s var(--ease-standard) backwards; }
-  [data-rv="scale"][data-in],
-  [data-rv-group][data-in] > [data-rv-item="scale"] { animation-name: rv-scale; }
+/* Reveal: lib/motion.jsx sets [data-wait] on blocks outside the screen, then
+   [data-in] when they enter it. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-rv][data-wait]:not([data-in]),
+  [data-rv-group][data-wait]:not([data-in]) > [data-rv-item] { opacity: 0; }
+  [data-rv][data-wait][data-in],
+  [data-rv-group][data-wait][data-in] > [data-rv-item] { animation: rv-up 0.55s var(--ease-standard) backwards; }
+  [data-rv="scale"][data-wait][data-in],
+  [data-rv-group][data-wait][data-in] > [data-rv-item="scale"] { animation-name: rv-scale; }
   [data-rv-group] > :nth-child(1) { animation-delay: 0.05s !important; }
   [data-rv-group] > :nth-child(2) { animation-delay: 0.17s !important; }
   [data-rv-group] > :nth-child(3) { animation-delay: 0.29s !important; }
   [data-rv-group] > :nth-child(4) { animation-delay: 0.41s !important; }
   [data-rv-group] > :nth-child(5) { animation-delay: 0.53s !important; }
   [data-rv-group] > :nth-child(n + 6) { animation-delay: 0.65s !important; }
-  [data-in] .bh-expert-photo,
-  [data-in] .bl-svc-img { animation: rv-zoom 0.65s 0.14s var(--ease-standard) backwards; }
-  [data-in] .bl-svc-text { animation: rv-side 0.55s 0.08s var(--ease-standard) backwards; }
-  .lang-ar [data-in] .bl-svc-text { --rv-x: 1.5rem; }
-  [data-in] .bl-steps__marker { animation: rv-scale 0.45s 0.1s var(--ease-standard) backwards; }
+  [data-wait][data-in] .bh-expert-photo,
+  [data-wait][data-in] .bl-svc-img { animation: rv-zoom 0.65s 0.14s var(--ease-standard) backwards; }
+  [data-wait][data-in] .bl-svc-text { animation: rv-side 0.55s 0.08s var(--ease-standard) backwards; }
+  .lang-ar [data-wait][data-in] .bl-svc-text { --rv-x: 1.5rem; }
+  [data-wait][data-in] .bl-steps__marker { animation: rv-scale 0.45s 0.1s var(--ease-standard) backwards; }
 }
 @keyframes rv-up { from { opacity: 0; transform: translateY(1.5rem); } }
 @keyframes rv-scale { from { opacity: 0; transform: scale(0.96); } }

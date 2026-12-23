@@ -5,7 +5,9 @@ import { onceInView } from "./inView";
 
 /*
  * Scroll-reveal without an animation library: the browser runs the motion from
- * CSS (see "Reveal" in app/site-styles.css); this only marks what is in view.
+ * CSS (see "Reveal" in app/site-styles.css). Only blocks found outside the
+ * screen are hidden ([data-wait]) and animated in later ([data-in]), so content
+ * is never blank while the scripts are still downloading.
  */
 export const fadeUp = "up";
 export const scaleIn = "scale";
@@ -14,7 +16,12 @@ function useReveal() {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
-    return onceInView(el, () => el.setAttribute("data-in", ""));
+    return onceInView(
+      el,
+      () => el.setAttribute("data-in", ""),
+      undefined,
+      () => el.setAttribute("data-wait", "")
+    );
   }, []);
   return ref;
 }

@@ -3,6 +3,7 @@ import "../styles.css";
 import "./site-styles.css";
 import "lenis/dist/lenis.css";
 import { IMAGES } from "@/lib/assets";
+import { ImageWarmup } from "@/components/site/ImageWarmup.jsx";
 import { SmoothScroll } from "@/components/site/SmoothScroll.jsx";
 
 const alexandria = Alexandria({
@@ -38,6 +39,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <SmoothScroll />
+        <ImageWarmup />
         {children}
       </body>
     </html>

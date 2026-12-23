@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/buttons/Button.jsx";
 import { Input } from "@/components/forms/Input.jsx";
 import { SiteHeader } from "@/components/site/SiteHeader.jsx";
+import { responsiveImage } from "@/lib/responsiveImage";
 import { SiteFooter } from "@/components/site/SiteFooter.jsx";
 import { useLanguage } from "@/lib/useLanguage";
 import { useCmsBlogPosts } from "@/lib/useCmsBlogPosts";
@@ -27,7 +28,7 @@ export function BlogPage({ initialPostsByLocale }) {
       <SiteHeader page="blog" active="blog" lang={t} locale={lang} langLabel={langLabel} toggleLang={toggleLang} />
 
       <section className="scheme-1 logo-alt" style={{ paddingBlock: "var(--section-py)" }}>
-        <Reveal className="baheth-container" style={{ maxWidth: "48rem", textAlign: "center" }}>
+        <div className="enter baheth-container" style={{ maxWidth: "48rem", textAlign: "center" }}>
           <p className="bh-eyebrow">{t.hero.eyebrow}</p>
           <h1 style={{ margin: "1rem 0 1.25rem" }}>{t.hero.h1}</h1>
           <p style={{ fontSize: "var(--text-medium)", color: "var(--color-white-50)" }}>{t.hero.sub}</p>
@@ -35,7 +36,7 @@ export function BlogPage({ initialPostsByLocale }) {
             <Button variant="alternate">{t.hero.read}</Button>
             <Button variant="secondary">{t.hero.subscribe}</Button>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       <section className="scheme-3" style={{ paddingBlock: "var(--section-py)" }}>
@@ -46,11 +47,11 @@ export function BlogPage({ initialPostsByLocale }) {
             <p style={{ fontSize: "var(--text-large)", color: "var(--text-muted)" }}>{t.feat.lead}</p>
           </Reveal>
 
-          <div className="bb-grid">
+          <div className="bb-grid bb-grid--posts">
             {sourcePosts.map((post, i) => (
               <div key={post.slug || i} className="bh-card">
                 <Link href={post.slug ? `/blog/${post.slug}` : "/blog"} className="bb-card__link">
-                  <img className="bb-card__img" src={post.img} alt="" loading="lazy" decoding="async" />
+                  <img className="bb-card__img" {...responsiveImage(post.img, "45vw")} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" />
                   <div className="bb-card__body">
                     <div className="bb-meta">
                       <span className="bb-meta__read">{post.read}</span>
@@ -86,7 +87,7 @@ export function BlogPage({ initialPostsByLocale }) {
             </div>
           </Reveal>
           <Reveal variants={scaleIn} className="media-zoom" style={{ width: "100%", borderRadius: "var(--radius-image)", overflow: "hidden" }}>
-            <img src={IMAGES.blogNewsletter} alt="" style={{ width: "100%", aspectRatio: "16/6", objectFit: "cover", display: "block" }} loading="lazy" decoding="async" />
+            <img {...responsiveImage(IMAGES.blogNewsletter, "90vw")} alt="" style={{ width: "100%", aspectRatio: "16/6", objectFit: "cover", display: "block" }} loading="lazy" decoding="async" />
           </Reveal>
         </div>
       </section>

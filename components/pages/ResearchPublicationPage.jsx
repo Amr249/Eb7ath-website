@@ -5,6 +5,7 @@ import { Button } from "@/components/buttons/Button.jsx";
 import { Icon } from "@/components/icon/Icon.jsx";
 import { Badge } from "@/components/display/Badge.jsx";
 import { SiteHeader } from "@/components/site/SiteHeader.jsx";
+import { responsiveImage } from "@/lib/responsiveImage";
 import { SiteFooter } from "@/components/site/SiteFooter.jsx";
 import { useLanguage } from "@/lib/useLanguage";
 import { localizedText } from "@/lib/experts/localize";
@@ -12,12 +13,10 @@ import { expertsDict, formatPublicationDate } from "@/lib/i18n/experts";
 import { Reveal, RevealGroup, RevealItem } from "@/lib/motion";
 
 export function ResearchPublicationPage({ slug, research: researchProp, expert: expertProp }) {
-  const { lang, dir, langClass, langLabel, toggleLang, mounted } = useLanguage();
+  const { lang, dir, langClass, langLabel, toggleLang } = useLanguage();
   const t = expertsDict(lang);
   const research = researchProp;
   const expert = expertProp;
-
-  if (!mounted) return null;
 
   if (!research) {
     return (
@@ -62,7 +61,7 @@ export function ResearchPublicationPage({ slug, research: researchProp, expert: 
 
       <section className="scheme-1 br-hero">
         <div className="baheth-container br-hero__inner">
-          <Reveal>
+          <div className="enter">
             <Link href={backHref} className="br-hero__back">
               <Icon name="chevron-left" size={16} />
               {t.research.back}
@@ -92,7 +91,7 @@ export function ResearchPublicationPage({ slug, research: researchProp, expert: 
                 </a>
               </Button>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -118,7 +117,7 @@ export function ResearchPublicationPage({ slug, research: researchProp, expert: 
         <div className="baheth-container">
           <Reveal className="br-consultant">
             {expert ? (
-              <img className="br-consultant__photo" src={expert.img} alt={consultantName} />
+              <img className="br-consultant__photo" {...responsiveImage(expert.img, "80px")} alt={consultantName} />
             ) : null}
             <div className="br-consultant__body">
               <p className="br-consultant__label">{t.research.consultantTitle}</p>

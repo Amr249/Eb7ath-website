@@ -3,6 +3,8 @@
 import { Button } from "@/components/buttons/Button.jsx";
 import { Icon } from "@/components/icon/Icon.jsx";
 import { SiteHeader } from "@/components/site/SiteHeader.jsx";
+import { CtaBackground } from "@/components/site/CtaBackground.jsx";
+import { responsiveImage } from "@/lib/responsiveImage";
 import { SiteFooter } from "@/components/site/SiteFooter.jsx";
 import { useLanguage } from "@/lib/useLanguage";
 import { aboutDict } from "@/lib/i18n/about";
@@ -11,10 +13,8 @@ import { IMAGES } from "@/lib/assets";
 import { Reveal, RevealGroup, RevealItem, scaleIn, motion, fadeUp } from "@/lib/motion";
 
 export function AboutPage() {
-  const { lang, dir, langClass, langLabel, toggleLang, mounted } = useLanguage();
+  const { lang, dir, langClass, langLabel, toggleLang } = useLanguage();
   const t = aboutDict(lang);
-
-  if (!mounted) return null;
 
   return (
     <main key={lang} className={`ba-root ${langClass}`} dir={dir} style={{ fontFamily: "var(--font-body)", color: "var(--text-body)" }}>
@@ -23,18 +23,18 @@ export function AboutPage() {
       <section className="scheme-4 ba-vmv-section" style={{ paddingBlock: "var(--section-py)" }}>
         <div className="baheth-container">
           <div className="ba-vmv">
-            <Reveal className="ba-vmv__header">
+            <div className="ba-vmv__header enter">
               <p className="bh-eyebrow">{t.vmv.tagline}</p>
               <h2 className="ba-vmv__title">{t.vmv.heading}</h2>
               <p className="ba-vmv__lead">{t.vmv.description}</p>
-            </Reveal>
+            </div>
 
             <div className="ba-vmv__layout">
               <RevealGroup className="ba-vmv__cards">
                 <RevealItem hover={false} className="ba-vmv__featured">
                   <img
                     className="ba-vmv__featured-img"
-                    src={t.vmv.cardBig.image}
+                    {...responsiveImage(t.vmv.cardBig.image, "(max-width: 767px) 90vw, 45vw")}
                     alt=""
                   />
                   <div className="ba-vmv__featured-body">
@@ -79,7 +79,7 @@ export function AboutPage() {
           <RevealGroup className="ba-why">
             {t.whyCards.map((c, i) => (
               <motion.div key={i} className="ba-why__card" variants={fadeUp}>
-                <img src={c.img} alt="" />
+                <img {...responsiveImage(c.img, "(max-width: 599px) 90vw, (max-width: 991px) 45vw, 30vw")} alt="" loading="lazy" decoding="async" />
                 <div className="ba-why__scrim" />
                 <div className="ba-why__body">
                   <p style={{ fontWeight: 600, color: "var(--color-white)", marginBottom: "0.5rem" }}>{c.eyebrow}</p>
@@ -95,12 +95,7 @@ export function AboutPage() {
       </section>
 
       <section className="bl-cta-section bl-cta">
-        <div className="bl-cta__bg" aria-hidden="true">
-          <div
-            className="bl-cta__bg-fixed"
-            style={{ backgroundImage: `url(${IMAGES.aboutCta})` }}
-          />
-        </div>
+        <CtaBackground src={IMAGES.aboutCta} />
         <div className="bl-cta__overlay" aria-hidden="true" />
         <Reveal className="bl-cta__content" variants={scaleIn}>
           <h2 className="bl-cta__title">{t.cta.h2}</h2>

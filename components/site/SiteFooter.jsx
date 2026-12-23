@@ -12,7 +12,7 @@ export function SiteFooter({ footer, locale = "ar" }) {
       <div className="baheth-container">
         <div className="site-footer__top">
           <Link href="/" className="site-footer__logo">
-            <img key={footerLogo} src={footerLogo} alt={siteName} />
+            <img key={footerLogo} src={footerLogo} alt={siteName} width={300} height={300} loading="lazy" decoding="async" />
           </Link>
           <ul className="site-footer__social">
             {SOCIAL_LINKS.map(({ icon, href, label }) => (

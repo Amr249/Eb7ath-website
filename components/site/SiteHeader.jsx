@@ -40,7 +40,7 @@ export function SiteHeader({ page, active, lang, locale = "ar", langLabel, toggl
     <header className={`${p}-hdr scheme-3${scrolled ? ` ${p}-hdr--scrolled` : ""}`}>
       <div className={`baheth-container ${p}-hdr__bar`}>
         <Link href="/" className="bl-hdr__logo">
-          <img src={logoSrc} alt={SITE_NAME} />
+          <img src={logoSrc} alt={SITE_NAME} width={480} height={240} />
         </Link>
         <nav className={`${p}-hdr__links`}>
           <Link href="/" style={linkStyle("home")}>{lang.nav.home}</Link>

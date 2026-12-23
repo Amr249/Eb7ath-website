@@ -26,7 +26,7 @@
     --radius: 0.5rem;
 
     @apply min-h-screen bg-background font-sans text-foreground antialiased;
-    font-family: "Alexandria", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-alexandria), "Alexandria", ui-sans-serif, system-ui, sans-serif;
   }
 
   #admin-root *,

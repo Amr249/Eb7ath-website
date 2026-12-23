@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/buttons/Button.jsx";
 import { Icon } from "@/components/icon/Icon.jsx";
 import { SiteHeader } from "@/components/site/SiteHeader.jsx";
+import { responsiveImage } from "@/lib/responsiveImage";
 import { SiteFooter } from "@/components/site/SiteFooter.jsx";
 import { useLanguage } from "@/lib/useLanguage";
 import { blogDict, getStaticBlogPost } from "@/lib/i18n/blog";
@@ -35,6 +36,8 @@ export function BlogPostPage({ slug, initialArticlesByLocale }) {
     setArticle(serverArticle);
     setLoading(!serverArticle);
     setNotFound(false);
+
+    if (serverArticle) return;
 
     let active = true;
 
@@ -99,7 +102,7 @@ export function BlogPostPage({ slug, initialArticlesByLocale }) {
             <>
               <div className="bb-post__hero">
                 {article.img ? (
-                  <img className="bb-post__cover" src={article.img} alt="" loading="eager" decoding="async" />
+                  <img className="bb-post__cover" {...responsiveImage(article.img, "(max-width: 767px) 90vw, 48rem")} alt="" fetchPriority="high" loading="eager" decoding="async" />
                 ) : null}
                 <div className="bb-post__meta">
                   <span>{article.read}</span>

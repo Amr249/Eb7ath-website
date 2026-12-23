@@ -5,6 +5,7 @@ import { Button } from "@/components/buttons/Button.jsx";
 import { Card } from "@/components/display/Card.jsx";
 import { Badge } from "@/components/display/Badge.jsx";
 import { SiteHeader } from "@/components/site/SiteHeader.jsx";
+import { responsiveImage } from "@/lib/responsiveImage";
 import { SiteFooter } from "@/components/site/SiteFooter.jsx";
 import { useLanguage } from "@/lib/useLanguage";
 import { consultantsDict } from "@/lib/i18n/consultants";
@@ -33,10 +34,10 @@ export function ConsultantsPage({ expertsByLocale }) {
       />
 
       <section className="scheme-1 logo-alt" style={{ paddingBlock: "var(--section-py)" }}>
-        <Reveal className="baheth-container bc-hero" style={{ maxWidth: "48rem", textAlign: "center" }}>
+        <div className="enter baheth-container bc-hero" style={{ maxWidth: "48rem", textAlign: "center" }}>
           <h1 className="bc-hero__title">{t.hero.h1}</h1>
           <p style={{ fontSize: "var(--text-medium)", color: "var(--color-white-50)" }}>{t.hero.sub}</p>
-        </Reveal>
+        </div>
       </section>
 
       <section className="scheme-5" style={{ paddingBlock: "var(--section-py)" }}>
@@ -53,7 +54,9 @@ export function ConsultantsPage({ expertsByLocale }) {
                 <Card className="bc-card">
                   <motion.img
                     className="bh-expert-photo"
-                    src={expert.img}
+                    {...responsiveImage(expert.img, "(max-width: 991px) 45vw, 22vw")}
+                    loading={i < 4 ? "eager" : "lazy"}
+                    decoding="async"
                     alt={expert.title}
                     initial={{ scale: 1.06 }}
                     whileInView={{ scale: 1 }}

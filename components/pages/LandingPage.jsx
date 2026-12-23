@@ -9,15 +9,21 @@ import { Badge } from "@/components/display/Badge.jsx";
 import { Avatar } from "@/components/display/Avatar.jsx";
 import { Accordion } from "@/components/feedback/Accordion.jsx";
 import { SiteHeader } from "@/components/site/SiteHeader.jsx";
+import { CtaBackground } from "@/components/site/CtaBackground.jsx";
+import { responsiveImage } from "@/lib/responsiveImage";
 import { SiteFooter } from "@/components/site/SiteFooter.jsx";
 import { useLanguage } from "@/lib/useLanguage";
 import { useCmsBlogPosts } from "@/lib/useCmsBlogPosts";
 import { landingDict } from "@/lib/i18n/landing";
 import { RESEARCH_TEAM_FORM_URL, WHATSAPP_URL } from "@/lib/externalLinks";
 import { IMAGES } from "@/lib/assets";
-import { Reveal, RevealGroup, RevealItem, scaleIn, HeroEnter, HeroStagger, motion, fadeUp } from "@/lib/motion";
+import { Reveal, RevealGroup, RevealItem, scaleIn, motion } from "@/lib/motion";
+import { useFitNames } from "@/lib/useFitNames";
 import { CountUp } from "@/lib/CountUp";
 import { StepsSection } from "@/components/sections/StepsSection.jsx";
+
+const CARD_3 = "(max-width: 560px) 45vw, (max-width: 991px) 90vw, 30vw";
+const CARD_4 = "(max-width: 991px) 45vw, 22vw";
 
 function Stars() {
   return (
@@ -61,7 +67,7 @@ function TestimonialColumn({ voices, direction = "up" }) {
 export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
   const { lang, dir, langClass, langLabel, toggleLang, mounted } = useLanguage();
   const t = landingDict(lang, initialExpertsByLocale);
-  const { posts: cmsPosts } = useCmsBlogPosts(lang, { limit: 3, initialPostsByLocale });
+  const { posts: cmsPosts } = useCmsBlogPosts(lang, { limit: 4, initialPostsByLocale });
   const blogCards = useMemo(() => {
     if (cmsPosts.length) {
       const readMore = t.blogHome.readMore;
@@ -71,8 +77,15 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
   }, [cmsPosts, t.blogCards, t.blogHome.readMore]);
   const allVoices = useMemo(() => [...t.voicesLeft, ...t.voicesRight], [t.voicesLeft, t.voicesRight]);
   const stackRef = useRef(null);
+  const mentorsRef = useFitNames(".bl-mentor-card__name", t.projects);
   const heroImages = [IMAGES.homeHero2, IMAGES.homeHero3, IMAGES.homeHero4];
   const [heroIndex, setHeroIndex] = useState(0);
+  const [heroReady, setHeroReady] = useState(false); // other slides wait for the first paint
+
+  useEffect(() => {
+    const id = setTimeout(() => setHeroReady(true), 2500);
+    return () => clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -117,49 +130,36 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
     };
   }, [onScroll, mounted]);
 
-  if (!mounted) return null;
-
   return (
     <main key={lang} className={`bl-root ${langClass}`} dir={dir} style={{ fontFamily: "var(--font-body)", color: "var(--text-body)" }}>
       <SiteHeader page="landing" active="home" lang={t} locale={lang} langLabel={langLabel} toggleLang={toggleLang} />
 
       <section id="top" className="scheme-1 logo-alt" style={{ position: "relative", overflow: "hidden", minHeight: "100svh", display: "flex", alignItems: "flex-end" }}>
-        {heroImages.map((src, i) => (
-          <motion.img
-            key={src}
-            src={src}
-            fetchPriority={i === 0 ? "high" : "low"} alt=""
-            initial={{ opacity: i === 0 ? 1 : 0, scale: 1 }}
-            animate={{
-              opacity: i === heroIndex ? 1 : 0,
-              scale: i === heroIndex ? 1.12 : 1,
-            }}
-            transition={{
-              opacity: { duration: 1.4, ease: [0.4, 0, 0.2, 1] },
-              scale: { duration: 6.4, ease: "linear" },
-            }}
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: 0 }}
-          />
-        ))}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-          style={{ position: "absolute", inset: 0, background: "rgba(4,7,8,0.58)", zIndex: 1 }}
-        />
+        {heroImages.map((src, i) =>
+          i === 0 || heroReady ? (
+            <img
+              key={src}
+              src={src}
+              alt=""
+              fetchPriority={i === 0 ? "high" : "low"}
+              className={`bl-hero-img${i === heroIndex ? " is-active" : ""}`}
+            />
+          ) : null
+        )}
+        <div className="bl-hero-shade" />
         <div key={lang} className="bl-hero-grid baheth-container" style={{ position: "relative", zIndex: 2, width: "100%", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--gap-2xl)", alignItems: "end" }}>
-          <HeroStagger>
-            <motion.h1 variants={fadeUp} style={{ color: "var(--color-white)", marginBottom: "1.75rem" }}>{t.hero.title}</motion.h1>
-            <motion.div variants={fadeUp} style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+          <div className="enter">
+            <h1 style={{ color: "var(--color-white)", marginBottom: "1.75rem" }}>{t.hero.title}</h1>
+            <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
               <Button variant="alternate" asChild>
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{t.hero.start}</a>
               </Button>
               <Button variant="secondary" asChild>
                 <a href={RESEARCH_TEAM_FORM_URL} target="_blank" rel="noopener noreferrer">{t.hero.learn}</a>
               </Button>
-            </motion.div>
-          </HeroStagger>
-          <HeroEnter as="p" delay={0.25} className="bl-hero-grid__sub" style={{ color: "var(--color-white)", maxWidth: "44ch" }}>{t.hero.sub}</HeroEnter>
+            </div>
+          </div>
+          <p className="bl-hero-grid__sub enter" style={{ color: "var(--color-white)", maxWidth: "44ch" }}>{t.hero.sub}</p>
         </div>
       </section>
 
@@ -179,7 +179,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
               </Card>
             </RevealItem>
             <RevealItem className="bl-stats__cell bl-stat-media">
-              <img loading="lazy" decoding="async" src={IMAGES.homeStats0} alt="" />
+              <img loading="lazy" decoding="async" {...responsiveImage(IMAGES.homeStats0, CARD_3)} alt="" />
             </RevealItem>
             <RevealItem className="bl-stats__cell">
               <Card className="bl-stat-card-wrap">
@@ -198,7 +198,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
               </Card>
             </RevealItem>
             <RevealItem className="bl-stats__cell bl-stat-media">
-              <img loading="lazy" decoding="async" src={IMAGES.homeStats1} alt="" />
+              <img loading="lazy" decoding="async" {...responsiveImage(IMAGES.homeStats1, CARD_3)} alt="" />
             </RevealItem>
           </RevealGroup>
         </div>
@@ -219,7 +219,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                     <h3 className="bl-path-card__title">{t.path.c1title}</h3>
                     <p className="bl-path-card__body">{t.path.c1body}</p>
                   </div>
-                  <img loading="lazy" decoding="async" src={IMAGES.homeFeatures0} alt="" style={{ marginTop: "auto", width: "100%", aspectRatio: "3/2", objectFit: "cover", display: "block" }} />
+                  <img loading="lazy" decoding="async" {...responsiveImage(IMAGES.homeFeatures0, CARD_3)} alt="" style={{ marginTop: "auto", width: "100%", aspectRatio: "3/2", objectFit: "cover", display: "block" }} />
                 </div>
               </Card>
             </RevealItem>
@@ -230,7 +230,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                     <h3 className="bl-path-card__title bl-path-card__title--sm">{t.path.c2title}</h3>
                     <p className="bl-path-card__body">{t.path.c2body}</p>
                   </div>
-                  <img loading="lazy" decoding="async" src={IMAGES.homeFeatures1} alt="" className="bl-path-card__split-img" />
+                  <img loading="lazy" decoding="async" {...responsiveImage(IMAGES.homeFeatures1, CARD_3)} alt="" className="bl-path-card__split-img" />
                 </div>
               </Card>
             </RevealItem>
@@ -282,7 +282,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                       </motion.div>
                       <motion.img
                         className="bl-svc-img"
-                        src={s.img} loading="lazy" decoding="async"
+                        {...responsiveImage(s.img, "(max-width: 767px) 90vw, 45vw")} loading="lazy" decoding="async"
                         alt=""
                         initial={{ scale: 1.06 }}
                         whileInView={{ scale: 1 }}
@@ -313,6 +313,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
               <p style={{ fontSize: "var(--text-large)", color: "var(--text-muted)" }}>{t.oppsHead.lead}</p>
             </RevealItem>
           </RevealGroup>
+          <div ref={mentorsRef}>
           <RevealGroup
             className="bl-mentors-grid"
             style={
@@ -326,7 +327,9 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                 <Card>
                   <motion.img
                     className="bh-expert-photo"
-                    src={p.img}
+                    {...responsiveImage(p.img, CARD_4)}
+                    loading="lazy"
+                    decoding="async"
                     alt={p.title}
                     initial={{ scale: 1.06 }}
                     whileInView={{ scale: 1 }}
@@ -334,7 +337,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                     transition={{ duration: 0.6, delay: i * 0.08, ease: [0.4, 0, 0.2, 1] }}
                   />
                   <div className="bl-mentor-card__body">
-                    <h5 style={{ fontSize: "var(--text-h5)", marginBottom: "0.5rem" }}>{p.title}</h5>
+                    <h5 className="bl-mentor-card__name">{p.title}</h5>
                     <p style={{ color: "var(--text-body)", marginBottom: p.affiliation ? "0.5rem" : 0 }}>{p.body}</p>
                     {p.affiliation ? (
                       <p className="bl-mentor-card__affiliation" style={{ color: "var(--text-muted)", fontSize: "var(--text-small)", lineHeight: 1.5, margin: 0 }}>
@@ -348,7 +351,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                         ))}
                       </div>
                     )}
-                    <div style={{ marginTop: "1rem" }}>
+                    <div className="bl-mentor-card__cta">
                       <Button variant="link" asChild>
                         <Link href={`/experts/${p.slug}`}>{t.oppsHead.view}</Link>
                       </Button>
@@ -358,6 +361,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
               </RevealItem>
             ))}
           </RevealGroup>
+          </div>
           <Reveal delay={0.1} style={{ display: "flex", justifyContent: "center", marginTop: "var(--gap-lg)" }}>
             <Button variant="primary" size="sm" asChild>
               <Link href="/experts">{t.oppsHead.viewAll}</Link>
@@ -384,7 +388,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
               <div key={post.slug || i}>
                 <Card>
                   <Link href={post.slug ? `/blog/${post.slug}` : "/blog"} className="bb-card__link">
-                    <img className="bb-card__img" src={post.img} alt="" loading="lazy" decoding="async" />
+                    <img className="bb-card__img" {...responsiveImage(post.img, "(max-width: 991px) 45vw, 30vw")} alt="" loading="lazy" decoding="async" />
                     <div className="bb-card__body">
                       <div className="bb-meta">
                         <span className="bb-meta__read">{post.read}</span>
@@ -429,12 +433,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
       </section>
 
       <section className="bl-cta-section bl-cta">
-        <div className="bl-cta__bg" aria-hidden="true">
-          <div
-            className="bl-cta__bg-fixed"
-            style={{ backgroundImage: `url(${IMAGES.ctaLanding})` }}
-          />
-        </div>
+        <CtaBackground src={IMAGES.ctaLanding} />
         <div className="bl-cta__overlay" aria-hidden="true" />
         <Reveal className="bl-cta__content" variants={scaleIn}>
           <h2 className="bl-cta__title">{t.cta.h2}</h2>
@@ -452,7 +451,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
             <p style={{ fontSize: "var(--text-large)", color: "var(--text-muted)" }}>{t.faqHead.lead}</p>
           </Reveal>
           <Reveal>
-            <Accordion items={t.faqItems} type="single" defaultOpen={[0]} />
+            <Accordion items={t.faqItems} type="single" />
           </Reveal>
           <Reveal style={{ textAlign: "center", marginTop: "var(--gap-xl)" }}>
             <h4 style={{ marginBottom: "1.5rem" }}>{t.faqHead.more}</h4>

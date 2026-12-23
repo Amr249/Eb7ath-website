@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
 
 export function SmoothScroll() {
   const pathname = usePathname();
@@ -15,6 +14,14 @@ export function SmoothScroll() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (prefersReduced) return;
+    // Phones already scroll smoothly; skip the library there.
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    let cancelled = false;
+    let cleanup = () => {};
+
+    import("lenis").then(({ default: Lenis }) => {
+    if (cancelled) return;
 
     const lenis = new Lenis({
       duration: 1.1,
@@ -42,10 +49,16 @@ export function SmoothScroll() {
     };
     document.addEventListener("click", handleAnchorClick);
 
-    return () => {
+    cleanup = () => {
       cancelAnimationFrame(rafId);
       document.removeEventListener("click", handleAnchorClick);
       lenis.destroy();
+    };
+    });
+
+    return () => {
+      cancelled = true;
+      cleanup();
     };
   }, [pathname]);
 

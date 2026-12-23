@@ -1,12 +1,12 @@
 /* ============================================================
    Baheth — Typography tokens
-   Display + body: Alexandria (loaded via Google Fonts in app layout).
+   Display + body: Alexandria (self-hosted by next/font in app/layout.js).
    ============================================================ */
 
 :root {
   /* Families */
-  --font-display: "Alexandria", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "Alexandria", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-alexandria), "Alexandria", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-alexandria), "Alexandria", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Weights */
   --font-weight-regular: 400;

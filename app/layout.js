@@ -1,9 +1,19 @@
+import { Alexandria } from "next/font/google";
 import "../styles.css";
 import "./site-styles.css";
-import "./admin/globals.css";
 import "lenis/dist/lenis.css";
 import { IMAGES } from "@/lib/assets";
 import { SmoothScroll } from "@/components/site/SmoothScroll.jsx";
+
+const alexandria = Alexandria({
+  subsets: ["arabic", "latin"],
+  display: "swap",
+  variable: "--font-alexandria",
+});
+
+// Pages are pre-rendered in Arabic. Returning English visitors wait for the
+// switch instead of seeing a flash of Arabic.
+const LANG_GUARD = `try{var l=localStorage.getItem("eb7ath-lang")||localStorage.getItem("baheth-lang");if(l==="en"&&location.pathname.indexOf("/admin")!==0){var d=document.documentElement;d.classList.add("lang-wait");setTimeout(function(){d.classList.remove("lang-wait")},4000)}}catch(e){}`;
 
 export const metadata = {
   title: "اِبْحَثْ | البحث الطبي",
@@ -21,14 +31,10 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ar" dir="rtl" suppressHydrationWarning>
+    <html lang="ar" dir="rtl" className={alexandria.variable} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="preconnect" href="https://ik.imagekit.io" />
+        <script dangerouslySetInnerHTML={{ __html: LANG_GUARD }} />
       </head>
       <body>
         <SmoothScroll />

@@ -4,18 +4,17 @@ import Link from "next/link";
 import { Button } from "@/components/buttons/Button.jsx";
 import { Icon } from "@/components/icon/Icon.jsx";
 import { SiteHeader } from "@/components/site/SiteHeader.jsx";
+import { responsiveImage } from "@/lib/responsiveImage";
 import { SiteFooter } from "@/components/site/SiteFooter.jsx";
 import { useLanguage } from "@/lib/useLanguage";
 import { expertsDict, formatPublicationDate } from "@/lib/i18n/experts";
 import { Reveal, RevealGroup, RevealItem, scaleIn } from "@/lib/motion";
 
 export function ExpertProfilePage({ slug, expert: expertProp, publications: publicationsProp = [] }) {
-  const { lang, dir, langClass, langLabel, toggleLang, mounted } = useLanguage();
+  const { lang, dir, langClass, langLabel, toggleLang } = useLanguage();
   const t = expertsDict(lang);
   const expert = expertProp;
   const publications = publicationsProp;
-
-  if (!mounted) return null;
 
   if (!expert) {
     return (
@@ -51,7 +50,7 @@ export function ExpertProfilePage({ slug, expert: expertProp, publications: publ
             </Link>
           </Reveal>
 
-          <Reveal className="be-profile-hero" style={{ direction: "ltr" }}>
+          <div className="be-profile-hero enter" style={{ direction: "ltr" }}>
             <div className="be-profile-hero__info" dir={dir}>
               <dl className="be-profile-meta">
                 <div className="be-profile-meta__row">
@@ -69,9 +68,9 @@ export function ExpertProfilePage({ slug, expert: expertProp, publications: publ
               </dl>
             </div>
             <div className="be-profile-hero__photo">
-              <img src={expert.img} alt={name} />
+              <img {...responsiveImage(expert.img, "320px")} alt={name} />
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 

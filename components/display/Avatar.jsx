@@ -9,7 +9,7 @@ export function Avatar({ src, alt = "", initials, size = "md", className = "", .
   const cls = ["bh-avatar", S[size] || "", className].filter(Boolean).join(" ");
   return (
     <span className={cls} {...props}>
-      {src ? <img src={src} alt={alt} /> : <span>{initials}</span>}
+      {src ? <img src={src} alt={alt} loading="lazy" decoding="async" /> : <span>{initials}</span>}
     </span>
   );
 }

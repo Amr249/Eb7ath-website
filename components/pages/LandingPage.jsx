@@ -128,7 +128,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
           <motion.img
             key={src}
             src={src}
-            alt=""
+            fetchPriority={i === 0 ? "high" : "low"} alt=""
             initial={{ opacity: i === 0 ? 1 : 0, scale: 1 }}
             animate={{
               opacity: i === heroIndex ? 1 : 0,
@@ -179,7 +179,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
               </Card>
             </RevealItem>
             <RevealItem className="bl-stats__cell bl-stat-media">
-              <img src={IMAGES.homeStats0} alt="" />
+              <img loading="lazy" decoding="async" src={IMAGES.homeStats0} alt="" />
             </RevealItem>
             <RevealItem className="bl-stats__cell">
               <Card className="bl-stat-card-wrap">
@@ -198,7 +198,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
               </Card>
             </RevealItem>
             <RevealItem className="bl-stats__cell bl-stat-media">
-              <img src={IMAGES.homeStats1} alt="" />
+              <img loading="lazy" decoding="async" src={IMAGES.homeStats1} alt="" />
             </RevealItem>
           </RevealGroup>
         </div>
@@ -219,7 +219,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                     <h3 className="bl-path-card__title">{t.path.c1title}</h3>
                     <p className="bl-path-card__body">{t.path.c1body}</p>
                   </div>
-                  <img src={IMAGES.homeFeatures0} alt="" style={{ marginTop: "auto", width: "100%", aspectRatio: "3/2", objectFit: "cover", display: "block" }} />
+                  <img loading="lazy" decoding="async" src={IMAGES.homeFeatures0} alt="" style={{ marginTop: "auto", width: "100%", aspectRatio: "3/2", objectFit: "cover", display: "block" }} />
                 </div>
               </Card>
             </RevealItem>
@@ -230,7 +230,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                     <h3 className="bl-path-card__title bl-path-card__title--sm">{t.path.c2title}</h3>
                     <p className="bl-path-card__body">{t.path.c2body}</p>
                   </div>
-                  <img src={IMAGES.homeFeatures1} alt="" className="bl-path-card__split-img" />
+                  <img loading="lazy" decoding="async" src={IMAGES.homeFeatures1} alt="" className="bl-path-card__split-img" />
                 </div>
               </Card>
             </RevealItem>
@@ -282,7 +282,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                       </motion.div>
                       <motion.img
                         className="bl-svc-img"
-                        src={s.img}
+                        src={s.img} loading="lazy" decoding="async"
                         alt=""
                         initial={{ scale: 1.06 }}
                         whileInView={{ scale: 1 }}

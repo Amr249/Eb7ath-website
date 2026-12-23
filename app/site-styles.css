@@ -898,8 +898,6 @@
   .bb-grid { gap: 2rem; }
   .bc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .bl-mentors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .bl-stat-num--xl { font-size: clamp(2.25rem, 12vw, 3rem); }
-  .bl-stat-num--lg { font-size: clamp(1.75rem, 9.5vw, 2.5rem); }
   .ba-vmv__title,
   .bf-hero__title {
     white-space: normal;
@@ -1620,6 +1618,8 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; overflow-wrap: break-word; }
   .bl-stat-media { position: relative; }
   .bl-stat-media img { position: absolute; inset: 0; }
   .bl-stat-card { padding: 0.875rem 0.625rem; }
+  .bl-stat-num--xl { font-size: clamp(2.5rem, 13vw, 3.25rem); }
+  .bl-stat-num--lg { font-size: clamp(1.625rem, 9vw, 2.375rem); }
   .bl-mentors-grid, .bc-grid { gap: 0.75rem; }
   .bl-mentors-grid h5, .bc-card h3 { font-size: 1rem !important; }
   .bl-mentors-grid p, .bc-card p { font-size: var(--text-small); overflow-wrap: anywhere; }

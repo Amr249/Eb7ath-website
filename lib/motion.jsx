@@ -1,148 +1,54 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { onceInView } from "./inView";
 
-const EASE = [0.4, 0, 0.2, 1];
-
-export const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
-};
-
-export const fadeIn = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.6, ease: EASE } },
-};
-
-export const scaleIn = {
-  hidden: { opacity: 0, scale: 0.96 },
-  visible: { opacity: 1, scale: 1, transition: { duration: 0.55, ease: EASE } },
-};
-
-export const staggerContainer = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
-};
-
-export const heroImage = {
-  hidden: { scale: 1.08, opacity: 0.85 },
-  visible: { scale: 1, opacity: 1, transition: { duration: 1.2, ease: EASE } },
-};
-
-/* "some" + a bottom margin instead of a percentage of the element: a percentage
-   of a very tall stack (single-column phone layouts) left sections blank. */
-const VIEWPORT = { once: true, amount: "some", margin: "0px 0px -8% 0px" };
-
-/** Above-the-fold entrance — animates on mount, not scroll. */
-export function HeroEnter({ children, className, style, delay = 0, variants = fadeUp, as = "div" }) {
-  const MotionTag = motion[as] || motion.div;
-  return (
-    <MotionTag
-      className={className}
-      style={style}
-      variants={variants}
-      initial="hidden"
-      animate="visible"
-      transition={{ delay }}
-    >
-      {children}
-    </MotionTag>
-  );
-}
-
-/** Stagger children on hero mount. */
-export function HeroStagger({ children, className, style }) {
-  return (
-    <motion.div
-      className={className}
-      style={style}
-      variants={staggerContainer}
-      initial="hidden"
-      animate="visible"
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/**
- * Scroll-reveal wrapper. Fades + slides its content in once it enters
- * the viewport. Pass `variants` to override (defaults to fadeUp) and
- * `delay` for simple sequencing.
+/*
+ * Scroll-reveal without an animation library: the browser runs the motion from
+ * CSS (see "Reveal" in app/site-styles.css); this only marks what is in view.
  */
-export function Reveal({
-  children,
-  variants = fadeUp,
-  delay = 0,
-  className,
-  style,
-  as = "div",
-  amount = "some",
-}) {
-  const MotionTag = motion[as] || motion.div;
+export const fadeUp = "up";
+export const scaleIn = "scale";
+
+function useReveal() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    return onceInView(el, () => el.setAttribute("data-in", ""));
+  }, []);
+  return ref;
+}
+
+/** Fades + slides its content in once it enters the viewport. */
+export function Reveal({ children, variants = fadeUp, delay = 0, className, style }) {
+  const ref = useReveal();
   return (
-    <MotionTag
+    <div
+      ref={ref}
+      data-rv={variants}
       className={className}
-      style={style}
-      variants={variants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ ...VIEWPORT, amount }}
-      transition={delay ? { delay } : undefined}
+      style={delay ? { ...style, animationDelay: `${delay}s` } : style}
     >
       {children}
-    </MotionTag>
+    </div>
   );
 }
 
-/**
- * Stagger parent — children using `staggerItem` (or any variants with
- * hidden/visible states) animate in sequence as the group reveals.
- */
-export function RevealGroup({ children, className, style, amount = "some", as = "div" }) {
-  const MotionTag = motion[as] || motion.div;
+/** Stagger parent: its <RevealItem> children come in one after the other. */
+export function RevealGroup({ children, className, style }) {
+  const ref = useReveal();
   return (
-    <MotionTag
-      className={className}
-      style={style}
-      variants={staggerContainer}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ ...VIEWPORT, amount }}
-    >
+    <div ref={ref} data-rv-group="" className={className} style={style}>
       {children}
-    </MotionTag>
+    </div>
   );
 }
 
-export const staggerItem = fadeUp;
-
-/**
- * A staggered child for use inside <RevealGroup>. Inherits the group's
- * reveal sequencing via `fadeUp` variants and adds a subtle hover lift.
- * Set `hover={false}` to opt out (e.g. inside JS-driven transforms).
- */
-export function RevealItem({
-  children,
-  className,
-  style,
-  hover = true,
-  lift = -6,
-  variants = fadeUp,
-  ...props
-}) {
+/** Direct child of <RevealGroup>. Lifts on hover unless `hover={false}`. */
+export function RevealItem({ children, className, style, hover = true, variants = fadeUp }) {
   return (
-    <motion.div
-      className={className}
-      style={style}
-      variants={variants}
-      whileHover={hover ? { y: lift } : undefined}
-      transition={{ duration: 0.3, ease: EASE }}
-      {...props}
-    >
+    <div data-rv-item={variants} data-lift={hover ? "" : undefined} className={className} style={style}>
       {children}
-    </motion.div>
+    </div>
   );
 }
-
-export { motion };

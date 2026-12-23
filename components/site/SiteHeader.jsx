@@ -25,10 +25,11 @@ export function SiteHeader({ page, active, lang, locale = "ar", langLabel, toggl
     const onScroll = () => {
       setScrolled(window.scrollY >= window.innerHeight - 80);
     };
-    onScroll();
+    const id = requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      cancelAnimationFrame(id);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };

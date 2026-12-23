@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/buttons/Button.jsx";
 import { RESEARCH_TEAM_FORM_URL } from "@/lib/externalLinks";
 import { Icon } from "@/components/icon/Icon.jsx";
@@ -9,16 +8,38 @@ import { RevealGroup, RevealItem } from "@/lib/motion";
 
 const STEP_ICONS = ["search", "users", "check-circle", "microscope"];
 
+/** Fills while the section scrolls from 55% of the screen to its top. */
 function TimelineLine({ sectionRef }) {
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start 55%", "start start"],
-  });
-  const height = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const fillRef = useRef(null);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const span = window.innerHeight * 0.55;
+      const progress = (span - sectionRef.current.getBoundingClientRect().top) / span;
+      fillRef.current.style.transform = `scaleY(${Math.max(0, Math.min(1, progress))})`;
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    // Listen only while the section is on screen
+    const io = new IntersectionObserver(([entry]) => {
+      schedule();
+      if (entry.isIntersecting) window.addEventListener("scroll", schedule, { passive: true });
+      else window.removeEventListener("scroll", schedule);
+    });
+    io.observe(sectionRef.current);
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [sectionRef]);
 
   return (
     <div className="bl-steps__line" aria-hidden="true">
-      <motion.div className="bl-steps__line-fill" style={{ height }} />
+      <div className="bl-steps__line-fill" ref={fillRef} />
     </div>
   );
 }
@@ -58,15 +79,10 @@ export function StepsSection({ t, locale = "en" }) {
               {t.steps.items.map((step, i) => (
                 <RevealItem key={i} hover={false} className="bl-steps__row">
                   <div className="bl-steps__marker-col">
-                    <motion.div
-                      className="bl-steps__marker"
-                      initial={{ opacity: 0, scale: 0.85 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true, amount: 0.5 }}
-                      transition={{ duration: 0.45, delay: i * 0.08, ease: [0.4, 0, 0.2, 1] }}
-                    >
+                    <div
+                      className="bl-steps__marker">
                       <Icon name={STEP_ICONS[i]} size={24} />
-                    </motion.div>
+                    </div>
                   </div>
                   <div className="bl-steps__content">
                     <h3 className="bl-steps__step-title">

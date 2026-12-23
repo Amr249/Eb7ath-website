@@ -11,7 +11,7 @@ import { useLanguage } from "@/lib/useLanguage";
 import { useFitNames } from "@/lib/useFitNames";
 import { consultantsDict } from "@/lib/i18n/consultants";
 import { RESEARCH_TEAM_FORM_URL } from "@/lib/externalLinks";
-import { Reveal, RevealGroup, RevealItem, scaleIn, motion } from "@/lib/motion";
+import { Reveal, RevealGroup, RevealItem, scaleIn } from "@/lib/motion";
 
 export function ConsultantsPage({ expertsByLocale }) {
   const { lang, dir, langClass, langLabel, toggleLang } = useLanguage();
@@ -55,16 +55,12 @@ export function ConsultantsPage({ expertsByLocale }) {
             {experts.map((expert, i) => (
               <RevealItem key={expert.slug ?? i} variants={scaleIn}>
                 <Card className="bc-card">
-                  <motion.img
+                  <img
                     className="bh-expert-photo"
                     {...responsiveImage(expert.img, "(max-width: 991px) 45vw, 22vw")}
                     loading={i < 4 ? "eager" : "lazy"}
                     decoding="async"
                     alt={expert.title}
-                    initial={{ scale: 1.06 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true, amount: 0.35 }}
-                    transition={{ duration: 0.6, delay: (i % 4) * 0.08, ease: [0.4, 0, 0.2, 1] }}
                   />
                   <div className="bc-card__body">
                     <h3 className="bc-card__name">{expert.title}</h3>

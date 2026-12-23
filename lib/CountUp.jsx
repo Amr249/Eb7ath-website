@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
+import { onceInView } from "./inView";
 
 const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
@@ -25,9 +25,11 @@ function parseStatValue(value) {
 
 export function CountUp({ value, className, locale = "en", duration = 2 }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.4 });
+  const [isInView, setInView] = useState(false);
   const { target, suffix } = parseStatValue(value);
   const [display, setDisplay] = useState(0);
+
+  useEffect(() => onceInView(ref.current, () => setInView(true)), []);
 
   useEffect(() => {
     if (!isInView) return;

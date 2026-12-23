@@ -10,7 +10,7 @@ import { useLanguage } from "@/lib/useLanguage";
 import { aboutDict } from "@/lib/i18n/about";
 import { RESEARCH_TEAM_FORM_URL } from "@/lib/externalLinks";
 import { IMAGES } from "@/lib/assets";
-import { Reveal, RevealGroup, RevealItem, scaleIn, motion, fadeUp } from "@/lib/motion";
+import { Reveal, RevealGroup, RevealItem, scaleIn } from "@/lib/motion";
 
 export function AboutPage() {
   const { lang, dir, langClass, langLabel, toggleLang } = useLanguage();
@@ -78,7 +78,7 @@ export function AboutPage() {
           </Reveal>
           <RevealGroup className="ba-why">
             {t.whyCards.map((c, i) => (
-              <motion.div key={i} className="ba-why__card" variants={fadeUp}>
+              <RevealItem key={i} hover={false} className="ba-why__card">
                 <img {...responsiveImage(c.img, "(max-width: 599px) 90vw, (max-width: 991px) 45vw, 30vw")} alt="" loading="lazy" decoding="async" />
                 <div className="ba-why__scrim" />
                 <div className="ba-why__body">
@@ -88,7 +88,7 @@ export function AboutPage() {
                     <p style={{ color: "var(--color-white)", marginTop: "1.25rem" }}>{c.body}</p>
                   </div>
                 </div>
-              </motion.div>
+              </RevealItem>
             ))}
           </RevealGroup>
         </div>

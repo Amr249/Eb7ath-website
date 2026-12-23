@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/buttons/Button.jsx";
 import { Icon } from "@/components/icon/Icon.jsx";
@@ -9,6 +9,7 @@ import { Badge } from "@/components/display/Badge.jsx";
 import { Avatar } from "@/components/display/Avatar.jsx";
 import { Accordion } from "@/components/feedback/Accordion.jsx";
 import { SiteHeader } from "@/components/site/SiteHeader.jsx";
+import { HeroSlides } from "@/components/site/HeroSlides.jsx";
 import { CtaBackground } from "@/components/site/CtaBackground.jsx";
 import { responsiveImage } from "@/lib/responsiveImage";
 import { SiteFooter } from "@/components/site/SiteFooter.jsx";
@@ -17,11 +18,13 @@ import { useCmsBlogPosts } from "@/lib/useCmsBlogPosts";
 import { landingDict } from "@/lib/i18n/landing";
 import { RESEARCH_TEAM_FORM_URL, WHATSAPP_URL } from "@/lib/externalLinks";
 import { IMAGES } from "@/lib/assets";
-import { Reveal, RevealGroup, RevealItem, scaleIn, motion } from "@/lib/motion";
+import { Reveal, RevealGroup, RevealItem, scaleIn } from "@/lib/motion";
+import { onceInView } from "@/lib/inView";
 import { useFitNames } from "@/lib/useFitNames";
 import { CountUp } from "@/lib/CountUp";
 import { StepsSection } from "@/components/sections/StepsSection.jsx";
 
+const HERO_IMAGES = [IMAGES.homeHero2, IMAGES.homeHero3, IMAGES.homeHero4];
 const CARD_3 = "(max-width: 560px) 45vw, (max-width: 991px) 90vw, 30vw";
 const CARD_4 = "(max-width: 991px) 45vw, 22vw";
 
@@ -64,8 +67,35 @@ function TestimonialColumn({ voices, direction = "up" }) {
   );
 }
 
+/** The moving columns repeat every card, so they are built only when near. */
+function TestimonialTracks({ left, right }) {
+  const ref = useRef(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(
+    () => onceInView(ref.current, () => startTransition(() => setNear(true)), "900px 0px"),
+    []
+  );
+
+  return (
+    <div className="bl-testi__tracks" ref={ref}>
+      <div className="bl-testi__right bl-testi__right--desktop">
+        {near ? (
+          <>
+            <TestimonialColumn voices={left} direction="up" />
+            <TestimonialColumn voices={right} direction="down" />
+          </>
+        ) : null}
+      </div>
+      <div className="bl-testi__right bl-testi__right--mobile">
+        {near ? <TestimonialColumn voices={[...left, ...right]} direction="up" /> : null}
+      </div>
+    </div>
+  );
+}
+
 export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
-  const { lang, dir, langClass, langLabel, toggleLang, mounted } = useLanguage();
+  const { lang, dir, langClass, langLabel, toggleLang } = useLanguage();
   const t = landingDict(lang, initialExpertsByLocale);
   const { posts: cmsPosts } = useCmsBlogPosts(lang, { limit: 4, initialPostsByLocale });
   const blogCards = useMemo(() => {
@@ -75,78 +105,64 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
     }
     return t.blogCards;
   }, [cmsPosts, t.blogCards, t.blogHome.readMore]);
-  const allVoices = useMemo(() => [...t.voicesLeft, ...t.voicesRight], [t.voicesLeft, t.voicesRight]);
   const stackRef = useRef(null);
   const mentorsRef = useFitNames(".bl-mentor-card__name", t.projects);
-  const heroImages = [IMAGES.homeHero2, IMAGES.homeHero3, IMAGES.homeHero4];
-  const [heroIndex, setHeroIndex] = useState(0);
-  const [heroReady, setHeroReady] = useState(false); // other slides wait for the first paint
 
+  // Desktop only: service cards shrink as the next one slides over them.
   useEffect(() => {
-    const id = setTimeout(() => setHeroReady(true), 2500);
-    return () => clearTimeout(id);
-  }, []);
+    const flat = window.matchMedia("(max-width: 991px), (max-height: 599px)");
+    let frame = 0;
 
-  useEffect(() => {
-    const id = setInterval(() => {
-      setHeroIndex((i) => (i + 1) % heroImages.length);
-    }, 5000);
-    return () => clearInterval(id);
-  }, [heroImages.length]);
-
-  const updateServices = useCallback(() => {
-    const container = stackRef.current;
-    if (!container) return;
-    const cards = container.querySelectorAll(".bl-svc");
-    if (window.matchMedia("(max-width: 991px), (max-height: 599px)").matches) {
-      cards.forEach((c) => { c.style.transform = ""; });
-      return;
-    }
-    const total = cards.length;
-    const rect = container.getBoundingClientRect();
-    const totalScroll = rect.height - window.innerHeight * 0.6;
-    let progress = totalScroll > 0 ? -rect.top / totalScroll : 0;
-    progress = Math.max(0, Math.min(1, progress));
-    cards.forEach((card, i) => {
-      if (i === total - 1) { card.style.transform = "scale(1)"; return; }
-      const frac = 1 / total;
-      let p = (progress - frac * i) / frac;
-      p = Math.max(0, Math.min(1, p));
-      card.style.transform = `scale(${1 - p * 0.2})`;
-    });
-  }, []);
-
-  const onScroll = useCallback(() => {
-    updateServices();
-  }, [updateServices]);
-
-  useEffect(() => {
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    onScroll();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+    const update = () => {
+      frame = 0;
+      const container = stackRef.current;
+      if (!container) return;
+      const cards = container.querySelectorAll(".bl-svc");
+      const total = cards.length;
+      const rect = container.getBoundingClientRect();
+      const totalScroll = rect.height - window.innerHeight * 0.6;
+      let progress = totalScroll > 0 ? -rect.top / totalScroll : 0;
+      progress = Math.max(0, Math.min(1, progress));
+      cards.forEach((card, i) => {
+        if (i === total - 1) { card.style.transform = "scale(1)"; return; }
+        const frac = 1 / total;
+        const p = Math.max(0, Math.min(1, (progress - frac * i) / frac));
+        card.style.transform = `scale(${1 - p * 0.2})`;
+      });
     };
-  }, [onScroll, mounted]);
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const stop = () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+    const setup = () => {
+      stop();
+      if (flat.matches) {
+        stackRef.current?.querySelectorAll(".bl-svc").forEach((c) => { c.style.transform = ""; });
+        return;
+      }
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      schedule();
+    };
+    setup();
+    flat.addEventListener("change", setup);
+    return () => {
+      flat.removeEventListener("change", setup);
+      stop();
+    };
+  }, [lang]);
 
   return (
     <main key={lang} className={`bl-root ${langClass}`} dir={dir} style={{ fontFamily: "var(--font-body)", color: "var(--text-body)" }}>
       <SiteHeader page="landing" active="home" lang={t} locale={lang} langLabel={langLabel} toggleLang={toggleLang} />
 
       <section id="top" className="scheme-1 logo-alt" style={{ position: "relative", overflow: "hidden", minHeight: "100svh", display: "flex", alignItems: "flex-end" }}>
-        {heroImages.map((src, i) =>
-          i === 0 || heroReady ? (
-            <img
-              key={src}
-              src={src}
-              alt=""
-              fetchPriority={i === 0 ? "high" : "low"}
-              className={`bl-hero-img${i === heroIndex ? " is-active" : ""}`}
-            />
-          ) : null
-        )}
-        <div className="bl-hero-shade" />
+        <HeroSlides images={HERO_IMAGES} />
         <div key={lang} className="bl-hero-grid baheth-container" style={{ position: "relative", zIndex: 2, width: "100%", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--gap-2xl)", alignItems: "end" }}>
           <div className="enter">
             <h1 style={{ color: "var(--color-white)", marginBottom: "1.75rem" }}>{t.hero.title}</h1>
@@ -258,16 +274,11 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
           <div id="bl-services-stack" ref={stackRef} style={{ position: "relative" }}>
             {t.services.map((s, i) => (
               <div key={i} className="bl-svc" style={{ transformOrigin: "center top" }}>
-                <Reveal variants={scaleIn} amount={0.18}>
+                <Reveal variants={scaleIn}>
                   <Card>
                     <div className="bl-svc-grid">
-                      <motion.div
-                        className="bl-svc-text"
-                        initial={{ opacity: 0, x: dir === "rtl" ? 24 : -24 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.35 }}
-                        transition={{ duration: 0.55, delay: 0.08, ease: [0.4, 0, 0.2, 1] }}
-                      >
+                      <div
+                        className="bl-svc-text">
                         <p className="bh-eyebrow">{s.eyebrow}</p>
                         <h2 style={{ fontSize: "var(--text-h3)", margin: "0.75rem 0 1rem" }}>{s.title}</h2>
                         <p style={{ color: "var(--text-muted)" }}>{s.body}</p>
@@ -279,15 +290,11 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                             <a href={RESEARCH_TEAM_FORM_URL} target="_blank" rel="noopener noreferrer">{s.explore}</a>
                           </Button>
                         </div>
-                      </motion.div>
-                      <motion.img
+                      </div>
+                      <img
                         className="bl-svc-img"
                         {...responsiveImage(s.img, "(max-width: 767px) 90vw, 45vw")} loading="lazy" decoding="async"
                         alt=""
-                        initial={{ scale: 1.06 }}
-                        whileInView={{ scale: 1 }}
-                        viewport={{ once: true, amount: 0.35 }}
-                        transition={{ duration: 0.65, delay: 0.14, ease: [0.4, 0, 0.2, 1] }}
                       />
                     </div>
                   </Card>
@@ -325,16 +332,12 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
             {t.projects.map((p, i) => (
               <RevealItem key={p.slug ?? i} variants={scaleIn}>
                 <Card>
-                  <motion.img
+                  <img
                     className="bh-expert-photo"
                     {...responsiveImage(p.img, CARD_4)}
                     loading="lazy"
                     decoding="async"
                     alt={p.title}
-                    initial={{ scale: 1.06 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true, amount: 0.35 }}
-                    transition={{ duration: 0.6, delay: i * 0.08, ease: [0.4, 0, 0.2, 1] }}
                   />
                   <div className="bl-mentor-card__body">
                     <h5 className="bl-mentor-card__name">{p.title}</h5>
@@ -418,15 +421,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                 <h2 style={{ marginBottom: "0.75rem" }}>{t.testi.h2}</h2>
                 <p style={{ fontSize: "var(--text-medium)", color: "var(--text-muted)" }}>{t.testi.sub}</p>
               </Reveal>
-              <div className="bl-testi__tracks">
-                <div className="bl-testi__right bl-testi__right--desktop">
-                  <TestimonialColumn voices={t.voicesLeft} direction="up" />
-                  <TestimonialColumn voices={t.voicesRight} direction="down" />
-                </div>
-                <div className="bl-testi__right bl-testi__right--mobile">
-                  <TestimonialColumn voices={allVoices} direction="up" />
-                </div>
-              </div>
+              <TestimonialTracks left={t.voicesLeft} right={t.voicesRight} />
             </div>
           </Card>
         </div>

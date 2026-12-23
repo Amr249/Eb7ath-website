@@ -189,6 +189,8 @@
 }
 .bl-steps__line-fill {
   width: 100%;
+  height: 100%;
+  transform: scaleY(0);
   background: var(--scheme-text);
   transform-origin: top;
 }
@@ -1045,7 +1047,7 @@
 .bl-hdr a:hover img, .ba-hdr a:hover img, .bb-hdr a:hover img { opacity: 0.8; }
 
 @media (prefers-reduced-motion: reduce) {
-  .bl-steps__line-fill { height: 100% !important; }
+  .bl-steps__line-fill { transform: none !important; }
   .bl-testi__track--up .bl-testi__col-inner,
   .bl-testi__track--down .bl-testi__col-inner { animation: none; }
   .bl-cta__bg-fixed { position: absolute; height: 100%; }
@@ -1710,4 +1712,46 @@ img.bl-cta__bg-fixed { max-width: none; object-fit: cover; }
     color: var(--color-white);
     font-size: var(--text-small);
   }
+}
+
+/* Reveal: lib/motion.jsx sets [data-in] when a block enters the screen.
+   The hidden state needs JavaScript, so without it everything is visible. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-rv]:not([data-in]),
+  [data-rv-group]:not([data-in]) > [data-rv-item] { opacity: 0; }
+  [data-rv][data-in],
+  [data-rv-group][data-in] > [data-rv-item] { animation: rv-up 0.55s var(--ease-standard) backwards; }
+  [data-rv="scale"][data-in],
+  [data-rv-group][data-in] > [data-rv-item="scale"] { animation-name: rv-scale; }
+  [data-rv-group] > :nth-child(1) { animation-delay: 0.05s !important; }
+  [data-rv-group] > :nth-child(2) { animation-delay: 0.17s !important; }
+  [data-rv-group] > :nth-child(3) { animation-delay: 0.29s !important; }
+  [data-rv-group] > :nth-child(4) { animation-delay: 0.41s !important; }
+  [data-rv-group] > :nth-child(5) { animation-delay: 0.53s !important; }
+  [data-rv-group] > :nth-child(n + 6) { animation-delay: 0.65s !important; }
+  [data-in] .bh-expert-photo,
+  [data-in] .bl-svc-img { animation: rv-zoom 0.65s 0.14s var(--ease-standard) backwards; }
+  [data-in] .bl-svc-text { animation: rv-side 0.55s 0.08s var(--ease-standard) backwards; }
+  .lang-ar [data-in] .bl-svc-text { --rv-x: 1.5rem; }
+  [data-in] .bl-steps__marker { animation: rv-scale 0.45s 0.1s var(--ease-standard) backwards; }
+}
+@keyframes rv-up { from { opacity: 0; transform: translateY(1.5rem); } }
+@keyframes rv-scale { from { opacity: 0; transform: scale(0.96); } }
+@keyframes rv-zoom { from { transform: scale(1.06); } }
+@keyframes rv-side { from { opacity: 0; transform: translateX(var(--rv-x, -1.5rem)); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-lift] { transition: transform 0.3s var(--ease-standard); }
+  [data-lift]:hover { transform: translateY(-0.375rem); }
+}
+
+@media (max-width: 767px) {
+  /* Sections far below the screen are laid out only when the visitor gets near.
+     Not the CTA: its fixed backdrop must stay relative to the screen. */
+  main > section:nth-of-type(n + 3):not(.bl-cta-section) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 50rem;
+  }
+  /* A moving picture under the blurred header keeps weak phones busy */
+  .bl-hero-img { transition: opacity 1.4s var(--ease-standard); }
+  .bl-hero-img.is-active { transform: none; }
 }

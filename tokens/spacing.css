@@ -29,13 +29,9 @@
   --container-xl: 64rem;
   --container-xxl: 80rem; /* default max content width */
 
-  /* Section vertical padding (responsive) */
-  --section-py: var(--space-16);
-}
-
-@media (min-width: 768px) {
-  :root { --section-py: var(--space-24); }
-}
-@media (min-width: 992px) {
-  :root { --section-py: var(--space-28); }
+  /* Fluid rhythm: phone -> laptop */
+  --section-py: clamp(3.5rem, calc(3.5rem + (100vw - 22.5rem) * 0.05185), 7rem);
+  --gap-2xl: clamp(3rem, calc(3rem + (100vw - 22.5rem) * 0.02963), 5rem);
+  --gap-xl: clamp(2rem, calc(2rem + (100vw - 22.5rem) * 0.02963), 4rem);
+  --gap-lg: clamp(1.75rem, calc(1.75rem + (100vw - 22.5rem) * 0.01852), 3rem);
 }

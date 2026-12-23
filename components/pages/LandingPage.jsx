@@ -85,7 +85,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
     const container = stackRef.current;
     if (!container) return;
     const cards = container.querySelectorAll(".bl-svc");
-    if (window.matchMedia("(max-width: 767px)").matches) {
+    if (window.matchMedia("(max-width: 991px), (max-height: 599px)").matches) {
       cards.forEach((c) => { c.style.transform = ""; });
       return;
     }
@@ -123,7 +123,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
     <main key={lang} className={`bl-root ${langClass}`} dir={dir} style={{ fontFamily: "var(--font-body)", color: "var(--text-body)" }}>
       <SiteHeader page="landing" active="home" lang={t} locale={lang} langLabel={langLabel} toggleLang={toggleLang} />
 
-      <section id="top" className="scheme-1 logo-alt" style={{ position: "relative", overflow: "hidden", minHeight: "100vh", display: "flex", alignItems: "flex-end" }}>
+      <section id="top" className="scheme-1 logo-alt" style={{ position: "relative", overflow: "hidden", minHeight: "100svh", display: "flex", alignItems: "flex-end" }}>
         {heroImages.map((src, i) => (
           <motion.img
             key={src}
@@ -147,10 +147,10 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
           transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
           style={{ position: "absolute", inset: 0, background: "rgba(4,7,8,0.58)", zIndex: 1 }}
         />
-        <div key={lang} className="bl-hero-grid baheth-container" style={{ position: "relative", zIndex: 2, width: "100%", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "end" }}>
+        <div key={lang} className="bl-hero-grid baheth-container" style={{ position: "relative", zIndex: 2, width: "100%", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--gap-2xl)", alignItems: "end" }}>
           <HeroStagger>
-            <motion.h1 variants={fadeUp} style={{ color: "var(--color-white)", marginBottom: 28 }}>{t.hero.title}</motion.h1>
-            <motion.div variants={fadeUp} style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+            <motion.h1 variants={fadeUp} style={{ color: "var(--color-white)", marginBottom: "1.75rem" }}>{t.hero.title}</motion.h1>
+            <motion.div variants={fadeUp} style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
               <Button variant="alternate" asChild>
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{t.hero.start}</a>
               </Button>
@@ -165,7 +165,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
 
       <section id="trust" className="scheme-4" style={{ paddingBlock: "var(--section-py)" }}>
         <div className="baheth-container">
-          <Reveal className="bl-stats-head" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, marginBottom: 64 }}>
+          <Reveal className="bl-stats-head" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--gap-lg)", marginBottom: "var(--gap-xl)" }}>
             <h3>{t.stats.h3}</h3>
             <p>{t.stats.p}</p>
           </Reveal>
@@ -206,16 +206,16 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
 
       <section className="scheme-2 logo-alt" style={{ paddingBlock: "var(--section-py)" }}>
         <div className="baheth-container">
-          <Reveal style={{ textAlign: "center", maxWidth: "48rem", margin: "0 auto 64px" }}>
+          <Reveal style={{ textAlign: "center", maxWidth: "48rem", margin: "0 auto var(--gap-xl)" }}>
             <p className="bh-eyebrow">{t.path.eyebrow}</p>
-            <h2 style={{ margin: "16px 0 20px" }}>{t.path.h2}</h2>
+            <h2 style={{ margin: "1rem 0 1.25rem" }}>{t.path.h2}</h2>
             <p style={{ fontSize: "var(--text-large)", color: "var(--color-white-50)" }}>{t.path.lead}</p>
           </Reveal>
           <RevealGroup className="bl-3">
             <RevealItem>
               <Card variant="transparent">
                 <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-                  <div style={{ padding: 32 }}>
+                  <div className="bl-path-card__text">
                     <h3 className="bl-path-card__title">{t.path.c1title}</h3>
                     <p className="bl-path-card__body">{t.path.c1body}</p>
                   </div>
@@ -242,12 +242,12 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
 
       <section id="services" className="scheme-3" style={{ paddingBlock: "var(--section-py)" }}>
         <div className="baheth-container">
-          <RevealGroup style={{ textAlign: "center", maxWidth: "48rem", margin: "0 auto 64px" }}>
+          <RevealGroup style={{ textAlign: "center", maxWidth: "48rem", margin: "0 auto var(--gap-xl)" }}>
             <RevealItem hover={false}>
               <p className="bh-eyebrow">{t.svcHead.eyebrow}</p>
             </RevealItem>
             <RevealItem hover={false}>
-              <h2 style={{ margin: "16px 0 20px" }}>{t.svcHead.h2}</h2>
+              <h2 style={{ margin: "1rem 0 1.25rem" }}>{t.svcHead.h2}</h2>
             </RevealItem>
             {t.svcHead.lead ? (
               <RevealItem hover={false}>
@@ -257,7 +257,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
           </RevealGroup>
           <div id="bl-services-stack" ref={stackRef} style={{ position: "relative" }}>
             {t.services.map((s, i) => (
-              <div key={i} className="bl-svc" style={{ position: "sticky", top: "10%", height: "80vh", marginBottom: "10vh", transformOrigin: "center top" }}>
+              <div key={i} className="bl-svc" style={{ transformOrigin: "center top" }}>
                 <Reveal variants={scaleIn} amount={0.18}>
                   <Card>
                     <div className="bl-svc-grid">
@@ -269,9 +269,9 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                         transition={{ duration: 0.55, delay: 0.08, ease: [0.4, 0, 0.2, 1] }}
                       >
                         <p className="bh-eyebrow">{s.eyebrow}</p>
-                        <h2 style={{ fontSize: "var(--text-h3)", margin: "12px 0 16px" }}>{s.title}</h2>
+                        <h2 style={{ fontSize: "var(--text-h3)", margin: "0.75rem 0 1rem" }}>{s.title}</h2>
                         <p style={{ color: "var(--text-muted)" }}>{s.body}</p>
-                        <div style={{ marginTop: 24, display: "flex", gap: 16, alignItems: "center" }}>
+                        <div style={{ marginTop: "1.5rem", display: "flex", flexWrap: "wrap", gap: "0.75rem 1rem", alignItems: "center" }}>
                           <Button variant="secondary" asChild>
                             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{s.learn}</a>
                           </Button>
@@ -284,8 +284,8 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                         className="bl-svc-img"
                         src={s.img}
                         alt=""
-                        initial={{ opacity: 0, scale: 1.06 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
+                        initial={{ scale: 1.06 }}
+                        whileInView={{ scale: 1 }}
                         viewport={{ once: true, amount: 0.35 }}
                         transition={{ duration: 0.65, delay: 0.14, ease: [0.4, 0, 0.2, 1] }}
                       />
@@ -300,13 +300,13 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
 
       <section id="mentors" className="scheme-5" style={{ paddingBlock: "var(--section-py)" }}>
         <div className="baheth-container">
-          <RevealGroup style={{ textAlign: "center", maxWidth: "48rem", margin: "0 auto 64px" }}>
+          <RevealGroup style={{ textAlign: "center", maxWidth: "48rem", margin: "0 auto var(--gap-xl)" }}>
             <RevealItem hover={false}>
               <p className="bh-eyebrow bl-opps-head__eyebrow">{t.oppsHead.eyebrow}</p>
             </RevealItem>
             {t.oppsHead.h2 ? (
               <RevealItem hover={false}>
-                <h2 style={{ margin: "16px 0 20px" }}>{t.oppsHead.h2}</h2>
+                <h2 style={{ margin: "1rem 0 1.25rem" }}>{t.oppsHead.h2}</h2>
               </RevealItem>
             ) : null}
             <RevealItem hover={false}>
@@ -317,7 +317,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
             className="bl-mentors-grid"
             style={
               t.projects.length === 1
-                ? { gridTemplateColumns: "minmax(300px, 400px)" }
+                ? { gridTemplateColumns: "minmax(0, 25rem)" }
                 : undefined
             }
           >
@@ -328,27 +328,27 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
                     className="bh-expert-photo"
                     src={p.img}
                     alt={p.title}
-                    initial={{ opacity: 0, scale: 1.06 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
+                    initial={{ scale: 1.06 }}
+                    whileInView={{ scale: 1 }}
                     viewport={{ once: true, amount: 0.35 }}
                     transition={{ duration: 0.6, delay: i * 0.08, ease: [0.4, 0, 0.2, 1] }}
                   />
-                  <div style={{ padding: 24 }}>
-                    <h5 style={{ fontSize: "var(--text-h5)", marginBottom: 8 }}>{p.title}</h5>
-                    <p style={{ color: "var(--text-body)", marginBottom: p.affiliation ? 8 : 0 }}>{p.body}</p>
+                  <div className="bl-mentor-card__body">
+                    <h5 style={{ fontSize: "var(--text-h5)", marginBottom: "0.5rem" }}>{p.title}</h5>
+                    <p style={{ color: "var(--text-body)", marginBottom: p.affiliation ? "0.5rem" : 0 }}>{p.body}</p>
                     {p.affiliation ? (
                       <p className="bl-mentor-card__affiliation" style={{ color: "var(--text-muted)", fontSize: "var(--text-small)", lineHeight: 1.5, margin: 0 }}>
                         {p.affiliation}
                       </p>
                     ) : null}
                     {p.tags?.length > 0 && (
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "16px 0" }}>
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", margin: "1rem 0" }}>
                         {p.tags.map((tg, j) => (
                           <Badge key={j}>{tg}</Badge>
                         ))}
                       </div>
                     )}
-                    <div style={{ marginTop: 16 }}>
+                    <div style={{ marginTop: "1rem" }}>
                       <Button variant="link" asChild>
                         <Link href={`/experts/${p.slug}`}>{t.oppsHead.view}</Link>
                       </Button>
@@ -358,7 +358,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
               </RevealItem>
             ))}
           </RevealGroup>
-          <Reveal delay={0.1} style={{ display: "flex", justifyContent: "center", marginTop: 48 }}>
+          <Reveal delay={0.1} style={{ display: "flex", justifyContent: "center", marginTop: "var(--gap-lg)" }}>
             <Button variant="primary" size="sm" asChild>
               <Link href="/experts">{t.oppsHead.viewAll}</Link>
             </Button>
@@ -368,12 +368,12 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
 
       <section className="scheme-3" style={{ paddingBlock: "var(--section-py)" }}>
         <div className="baheth-container">
-          <RevealGroup style={{ textAlign: "center", maxWidth: "48rem", margin: "0 auto 64px" }}>
+          <RevealGroup style={{ textAlign: "center", maxWidth: "48rem", margin: "0 auto var(--gap-xl)" }}>
             <RevealItem hover={false}>
               <p className="bh-eyebrow">{t.blogHome.eyebrow}</p>
             </RevealItem>
             <RevealItem hover={false}>
-              <h2 style={{ margin: "16px 0 20px" }}>{t.blogHome.h2}</h2>
+              <h2 style={{ margin: "1rem 0 1.25rem" }}>{t.blogHome.h2}</h2>
             </RevealItem>
             <RevealItem hover={false}>
               <p style={{ fontSize: "var(--text-large)", color: "var(--text-muted)" }}>{t.blogHome.lead}</p>
@@ -398,7 +398,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
               </div>
             ))}
           </div>
-          <Reveal delay={0.1} style={{ display: "flex", justifyContent: "center", marginTop: 48 }}>
+          <Reveal delay={0.1} style={{ display: "flex", justifyContent: "center", marginTop: "var(--gap-lg)" }}>
             <Link href="/blog">
               <Button variant="primary" size="sm">{t.blogHome.cta}</Button>
             </Link>
@@ -411,7 +411,7 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
           <Card>
             <div className="bl-testi">
               <Reveal className="bl-testi__intro">
-                <h2 style={{ marginBottom: 12 }}>{t.testi.h2}</h2>
+                <h2 style={{ marginBottom: "0.75rem" }}>{t.testi.h2}</h2>
                 <p style={{ fontSize: "var(--text-medium)", color: "var(--text-muted)" }}>{t.testi.sub}</p>
               </Reveal>
               <div className="bl-testi__tracks">
@@ -447,15 +447,15 @@ export function LandingPage({ initialPostsByLocale, initialExpertsByLocale }) {
 
       <section id="faq" className="scheme-3" style={{ paddingBlock: "var(--section-py)" }}>
         <div className="baheth-container" style={{ maxWidth: "48rem" }}>
-          <Reveal style={{ textAlign: "center", marginBottom: 64 }}>
-            <h2 style={{ marginBottom: 20 }}>{t.faqHead.h2}</h2>
+          <Reveal style={{ textAlign: "center", marginBottom: "var(--gap-xl)" }}>
+            <h2 style={{ marginBottom: "1.25rem" }}>{t.faqHead.h2}</h2>
             <p style={{ fontSize: "var(--text-large)", color: "var(--text-muted)" }}>{t.faqHead.lead}</p>
           </Reveal>
           <Reveal>
             <Accordion items={t.faqItems} type="single" defaultOpen={[0]} />
           </Reveal>
-          <Reveal style={{ textAlign: "center", marginTop: 64 }}>
-            <h4 style={{ marginBottom: 24 }}>{t.faqHead.more}</h4>
+          <Reveal style={{ textAlign: "center", marginTop: "var(--gap-xl)" }}>
+            <h4 style={{ marginBottom: "1.5rem" }}>{t.faqHead.more}</h4>
             <Button variant="secondary" asChild>
               <Link href="/faq">{t.faqHead.contact}</Link>
             </Button>

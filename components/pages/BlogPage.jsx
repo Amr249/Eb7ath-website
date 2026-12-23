@@ -29,9 +29,9 @@ export function BlogPage({ initialPostsByLocale }) {
       <section className="scheme-1 logo-alt" style={{ paddingBlock: "var(--section-py)" }}>
         <Reveal className="baheth-container" style={{ maxWidth: "48rem", textAlign: "center" }}>
           <p className="bh-eyebrow">{t.hero.eyebrow}</p>
-          <h1 style={{ margin: "16px 0 20px" }}>{t.hero.h1}</h1>
+          <h1 style={{ margin: "1rem 0 1.25rem" }}>{t.hero.h1}</h1>
           <p style={{ fontSize: "var(--text-medium)", color: "var(--color-white-50)" }}>{t.hero.sub}</p>
-          <div style={{ marginTop: 28, display: "flex", justifyContent: "center", gap: 16 }}>
+          <div style={{ marginTop: "1.75rem", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.75rem 1rem" }}>
             <Button variant="alternate">{t.hero.read}</Button>
             <Button variant="secondary">{t.hero.subscribe}</Button>
           </div>
@@ -40,9 +40,9 @@ export function BlogPage({ initialPostsByLocale }) {
 
       <section className="scheme-3" style={{ paddingBlock: "var(--section-py)" }}>
         <div className="baheth-container">
-          <Reveal style={{ textAlign: "center", maxWidth: "48rem", margin: "0 auto 48px" }}>
+          <Reveal style={{ textAlign: "center", maxWidth: "48rem", margin: "0 auto var(--gap-lg)" }}>
             <p className="bh-eyebrow">{t.feat.eyebrow}</p>
-            <h2 style={{ margin: "16px 0 20px" }}>{t.feat.h2}</h2>
+            <h2 style={{ margin: "1rem 0 1.25rem" }}>{t.feat.h2}</h2>
             <p style={{ fontSize: "var(--text-large)", color: "var(--text-muted)" }}>{t.feat.lead}</p>
           </Reveal>
 
@@ -57,7 +57,7 @@ export function BlogPage({ initialPostsByLocale }) {
                     </div>
                     <h3 className="bb-card__title">{post.title}</h3>
                     <p className="bb-card__excerpt">{post.excerpt}</p>
-                    <div style={{ marginTop: 20 }}>
+                    <div style={{ marginTop: "1.25rem" }}>
                       <Button variant="primary" size="sm">{t.feat.readMore}</Button>
                     </div>
                   </div>
@@ -67,22 +67,22 @@ export function BlogPage({ initialPostsByLocale }) {
           </div>
 
           {sourcePosts.length === 0 && (
-            <p style={{ textAlign: "center", color: "var(--text-muted)", padding: "48px 0" }}>{t.feat.empty}</p>
+            <p style={{ textAlign: "center", color: "var(--text-muted)", padding: "var(--gap-lg) 0" }}>{t.feat.empty}</p>
           )}
         </div>
       </section>
 
       <section className="scheme-5" style={{ paddingBlock: "var(--section-py)" }}>
         <div className="baheth-container" style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <Reveal style={{ textAlign: "center", maxWidth: "32rem", margin: "0 auto 48px" }}>
-            <h2 style={{ marginBottom: 20 }}>{t.news.h2}</h2>
+          <Reveal style={{ textAlign: "center", maxWidth: "32rem", margin: "0 auto var(--gap-lg)" }}>
+            <h2 style={{ marginBottom: "1.25rem" }}>{t.news.h2}</h2>
             <p style={{ fontSize: "var(--text-medium)" }}>{t.news.lead}</p>
-            <div style={{ maxWidth: "24rem", margin: "24px auto 0" }}>
-              <div style={{ display: "flex", gap: 12, alignItems: "flex-end" }}>
+            <div style={{ maxWidth: "24rem", margin: "1.5rem auto 0" }}>
+              <div style={{ display: "flex", gap: "0.75rem", alignItems: "flex-end" }}>
                 <Input type="email" placeholder={t.news.placeholder} />
                 <Button>{t.news.join}</Button>
               </div>
-              <p style={{ fontSize: "var(--text-tiny)", color: "var(--scheme-muted)", marginTop: 12 }}>{t.news.note}</p>
+              <p style={{ fontSize: "var(--text-tiny)", color: "var(--scheme-muted)", marginTop: "0.75rem" }}>{t.news.note}</p>
             </div>
           </Reveal>
           <Reveal variants={scaleIn} className="media-zoom" style={{ width: "100%", borderRadius: "var(--radius-image)", overflow: "hidden" }}>

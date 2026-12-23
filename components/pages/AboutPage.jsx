@@ -69,9 +69,9 @@ export function AboutPage() {
 
       <section id="ba-why" className="scheme-2 logo-alt" style={{ paddingBlock: "var(--section-py)" }}>
         <div className="baheth-container">
-          <Reveal style={{ textAlign: "center", maxWidth: "48rem", margin: "0 auto 64px" }}>
+          <Reveal style={{ textAlign: "center", maxWidth: "48rem", margin: "0 auto var(--gap-xl)" }}>
             <p className="bh-eyebrow">{t.why.eyebrow}</p>
-            <h2 style={{ margin: "16px 0 20px" }}>{t.why.h2}</h2>
+            <h2 style={{ margin: "1rem 0 1.25rem" }}>{t.why.h2}</h2>
             {t.why.lead ? (
               <p style={{ fontSize: "var(--text-large)", color: "var(--color-white-50)" }}>{t.why.lead}</p>
             ) : null}
@@ -82,10 +82,10 @@ export function AboutPage() {
                 <img src={c.img} alt="" />
                 <div className="ba-why__scrim" />
                 <div className="ba-why__body">
-                  <p style={{ fontWeight: 600, color: "var(--color-white)", marginBottom: 8 }}>{c.eyebrow}</p>
+                  <p style={{ fontWeight: 600, color: "var(--color-white)", marginBottom: "0.5rem" }}>{c.eyebrow}</p>
                   <h3 style={{ fontSize: "var(--text-h4)", color: "var(--color-white)" }}>{c.title}</h3>
                   <div className="ba-why__more">
-                    <p style={{ color: "var(--color-white)", marginTop: 20 }}>{c.body}</p>
+                    <p style={{ color: "var(--color-white)", marginTop: "1.25rem" }}>{c.body}</p>
                   </div>
                 </div>
               </motion.div>

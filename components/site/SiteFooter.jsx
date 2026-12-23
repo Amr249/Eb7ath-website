@@ -8,7 +8,7 @@ export function SiteFooter({ footer, locale = "ar" }) {
   const siteName = isEn ? SITE_NAME_EN : SITE_NAME;
 
   return (
-    <footer className="scheme-3" style={{ paddingBlock: 80, borderTop: "1px solid var(--scheme-border)" }}>
+    <footer className="scheme-3" style={{ paddingBlock: "var(--gap-2xl)", borderTop: "1px solid var(--scheme-border)" }}>
       <div className="baheth-container">
         <div className="site-footer__top">
           <Link href="/" className="site-footer__logo">

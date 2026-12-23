@@ -33,9 +33,9 @@ export function FaqPage() {
             <Accordion items={t.items} type="single" defaultOpen={[0]} />
           </Reveal>
 
-          <Reveal style={{ textAlign: "center", marginTop: 64 }}>
-            <h2 style={{ marginBottom: 16 }}>{t.more.h2}</h2>
-            <p style={{ fontSize: "var(--text-large)", color: "var(--text-muted)", marginBottom: 24 }}>{t.more.lead}</p>
+          <Reveal style={{ textAlign: "center", marginTop: "var(--gap-xl)" }}>
+            <h2 style={{ marginBottom: "1rem" }}>{t.more.h2}</h2>
+            <p style={{ fontSize: "var(--text-large)", color: "var(--text-muted)", marginBottom: "1.5rem" }}>{t.more.lead}</p>
             <Button variant="secondary" asChild>
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{t.more.contact}</a>
             </Button>

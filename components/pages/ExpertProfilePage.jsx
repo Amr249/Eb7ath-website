@@ -77,9 +77,9 @@ export function ExpertProfilePage({ slug, expert: expertProp, publications: publ
 
       <section className="scheme-5 be-publications-section" style={{ paddingBlock: "var(--section-py)" }}>
         <div className="baheth-container">
-          <RevealGroup style={{ marginBottom: 48 }}>
+          <RevealGroup style={{ marginBottom: "var(--gap-lg)" }}>
             <RevealItem hover={false}>
-              <h2 style={{ marginBottom: 12 }}>{t.profile.publicationsTitle}</h2>
+              <h2 style={{ marginBottom: "0.75rem" }}>{t.profile.publicationsTitle}</h2>
               <p style={{ color: "var(--text-muted)", fontSize: "var(--text-large)", maxWidth: "42rem" }}>{t.profile.publicationsLead}</p>
             </RevealItem>
           </RevealGroup>

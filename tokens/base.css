@@ -14,6 +14,15 @@ html {
   text-size-adjust: 100%;
 }
 
+/* Large monitors and TVs: every size in the site is in rem, so growing the
+   root keeps the laptop proportions at 1920, 2560, 3840... The vh cap stops
+   ultra-wide, short screens from becoming oversized. The CMS is excluded. */
+@media (min-width: 1441px) {
+  html:not(:has(#admin-root)) {
+    font-size: max(100%, min(1.1111vw, 2.2vh));
+  }
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);

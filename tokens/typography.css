@@ -14,18 +14,20 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* --- Type scale (phone) --- */
-  --text-h1: 2rem;         /* 32 */
-  --text-h2: 1.75rem;      /* 28 */
-  --text-h3: 1.5rem;       /* 24 */
-  --text-h4: 1.25rem;      /* 20 */
-  --text-h5: 1.125rem;     /* 18 */
-  --text-h6: 1rem;         /* 16 */
-  --text-large: 1rem;      /* 16 */
-  --text-medium: 0.9375rem; /* 15 */
-  --text-regular: 0.875rem; /* 14 */
-  --text-small: 0.8125rem;  /* 13 */
-  --text-tiny: 0.75rem;     /* 12 */
+  /* --- Fluid type scale: phone (360px) -> laptop (1440px), no jumps.
+     Above 1440px the root font-size grows (tokens/base.css), so rem
+     values keep the same proportions on large monitors and TVs. --- */
+  --text-h1: clamp(1.875rem, calc(1.875rem + (100vw - 22.5rem) * 0.03889), 4.5rem); /* 30 -> 72 */
+  --text-h2: clamp(1.625rem, calc(1.625rem + (100vw - 22.5rem) * 0.02407), 3.25rem); /* 26 -> 52 */
+  --text-h3: clamp(1.375rem, calc(1.375rem + (100vw - 22.5rem) * 0.02037), 2.75rem); /* 22 -> 44 */
+  --text-h4: clamp(1.1875rem, calc(1.1875rem + (100vw - 22.5rem) * 0.01574), 2.25rem); /* 19 -> 36 */
+  --text-h5: clamp(1.0625rem, calc(1.0625rem + (100vw - 22.5rem) * 0.01019), 1.75rem); /* 17 -> 28 */
+  --text-h6: clamp(1rem, calc(1rem + (100vw - 22.5rem) * 0.00556), 1.375rem); /* 16 -> 22 */
+  --text-large: clamp(1rem, calc(1rem + (100vw - 22.5rem) * 0.00556), 1.375rem); /* 16 -> 22 */
+  --text-medium: clamp(0.9375rem, calc(0.9375rem + (100vw - 22.5rem) * 0.00278), 1.125rem); /* 15 -> 18 */
+  --text-regular: clamp(0.875rem, calc(0.875rem + (100vw - 22.5rem) * 0.00185), 1rem); /* 14 -> 16 */
+  --text-small: 0.875rem; /* 14 -> 14 */
+  --text-tiny: 0.75rem; /* 12 -> 12 */
 
   /* Line heights */
   --leading-display: 1.2;
@@ -34,38 +36,4 @@
 
   /* Letter spacing */
   --tracking-display: -0.01em;
-}
-
-/* Tablet — previous mobile scale */
-@media (min-width: 768px) {
-  :root {
-    --text-h1: 2.75rem;   /* 44 */
-    --text-h2: 2.5rem;    /* 40 */
-    --text-h3: 2rem;      /* 32 */
-    --text-h4: 1.5rem;    /* 24 */
-    --text-h5: 1.25rem;   /* 20 */
-    --text-h6: 1.125rem;  /* 18 */
-    --text-large: 1.125rem;
-    --text-medium: 1rem;
-    --text-regular: 0.875rem;
-    --text-small: 0.875rem;
-    --text-tiny: 0.75rem;
-  }
-}
-
-/* Desktop bump — applied at the lg breakpoint */
-@media (min-width: 992px) {
-  :root {
-    --text-h1: 4.5rem;    /* 72 */
-    --text-h2: 3.25rem;   /* 52 */
-    --text-h3: 2.75rem;   /* 44 */
-    --text-h4: 2.25rem;   /* 36 */
-    --text-h5: 1.75rem;   /* 28 */
-    --text-h6: 1.375rem;  /* 22 */
-    --text-large: 1.375rem;
-    --text-medium: 1.125rem;
-    --text-regular: 1rem;
-    --text-small: 0.875rem;
-    --text-tiny: 0.75rem;
-  }
 }

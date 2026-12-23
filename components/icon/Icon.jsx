@@ -42,12 +42,14 @@ const PATHS = {
 export function Icon({ name, size = 24, strokeWidth = 2, fill = false, className, style, ...props }) {
   const inner = PATHS[name];
   if (!inner) return null;
+  // rem, so icons scale with the text on large screens
+  const dim = typeof size === "number" ? `${size / 16}rem` : size;
   const useFill = fill || name === "x-social";
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
+      width={dim}
+      height={dim}
       viewBox="0 0 24 24"
       fill={useFill ? "currentColor" : "none"}
       stroke={useFill ? "none" : "currentColor"}

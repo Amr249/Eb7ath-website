@@ -54,7 +54,7 @@ export function StepsSection({ t, locale = "en" }) {
 
           <div className="bl-steps__timeline">
             <TimelineLine sectionRef={sectionRef} />
-            <RevealGroup className="bl-steps__list" amount={0.12}>
+            <RevealGroup className="bl-steps__list">
               {t.steps.items.map((step, i) => (
                 <RevealItem key={i} hover={false} className="bl-steps__row">
                   <div className="bl-steps__marker-col">

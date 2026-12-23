@@ -89,7 +89,7 @@ export function BlogPostPage({ slug, initialArticlesByLocale }) {
           ) : notFound || !article ? (
             <div className="bb-post__state">
               <h1>{t.post.notFound}</h1>
-              <div style={{ marginTop: 24 }}>
+              <div style={{ marginTop: "1.5rem" }}>
                 <Link href="/blog">
                   <Button variant="primary">{t.post.back}</Button>
                 </Link>

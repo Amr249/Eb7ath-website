@@ -29,7 +29,9 @@ export const heroImage = {
   visible: { scale: 1, opacity: 1, transition: { duration: 1.2, ease: EASE } },
 };
 
-const VIEWPORT = { once: true, amount: 0.2 };
+/* "some" + a bottom margin instead of a percentage of the element: a percentage
+   of a very tall stack (single-column phone layouts) left sections blank. */
+const VIEWPORT = { once: true, amount: "some", margin: "0px 0px -8% 0px" };
 
 /** Above-the-fold entrance — animates on mount, not scroll. */
 export function HeroEnter({ children, className, style, delay = 0, variants = fadeUp, as = "div" }) {
@@ -75,7 +77,7 @@ export function Reveal({
   className,
   style,
   as = "div",
-  amount = 0.2,
+  amount = "some",
 }) {
   const MotionTag = motion[as] || motion.div;
   return (
@@ -97,7 +99,7 @@ export function Reveal({
  * Stagger parent — children using `staggerItem` (or any variants with
  * hidden/visible states) animate in sequence as the group reveals.
  */
-export function RevealGroup({ children, className, style, amount = 0.15, as = "div" }) {
+export function RevealGroup({ children, className, style, amount = "some", as = "div" }) {
   const MotionTag = motion[as] || motion.div;
   return (
     <MotionTag
@@ -106,7 +108,7 @@ export function RevealGroup({ children, className, style, amount = 0.15, as = "d
       variants={staggerContainer}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount }}
+      viewport={{ ...VIEWPORT, amount }}
     >
       {children}
     </MotionTag>
